@@ -1,34 +1,58 @@
 class Product:
     """
-    Представляет товар в каталоге
+    Представляет товар в каталоге.
 
     Attributes:
         name (str): Название товара
         description (str): Краткое описание товара
-        price (float): Стоимость товара
         quantity (int): Количество товара в наличии
     """
 
-    def __init__(self, name: str, description: str, price: float, quantity: int) -> None:
-        """
-        Инициализирует экземпляр товара
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int
+    ) -> None:
+        self.name = name
+        self.description = description
+        self.__price = price
+        self.quantity = quantity
 
-        Args:
-            name: Название
-            description: Описание
-            price: Цена за единицу
-            quantity: Остаток на складе
+    @property
+    def price(self) -> float:
         """
-        self.name: str = name
-        self.description: str = description
-        self.price: float = price
-        self.quantity: int = quantity
+        Геттер цены товара.
+        """
+        return self.__price
+
+    @price.setter
+    def price(self, new_price: float) -> None:
+        """
+        Сеттер цены товара.
+        """
+        if new_price > 0:
+            self.__price = new_price
+        else:
+            print("Цена не должна быть нулевая или отрицательная")
+
+    @classmethod
+    def new_product(cls, product_data: dict):
+        """
+        Создает объект Product из словаря.
+        """
+        return cls(
+            product_data["name"],
+            product_data["description"],
+            product_data["price"],
+            product_data["quantity"],
+        )
 
     def __repr__(self) -> str:
-        """
-        Возвращает строковое представление объекта для разработчиков.
-
-        Returns:
-            str: Форматированная строка с ключевыми атрибутами товара.
-        """
-        return f"Product(name={self.name!r}, price={self.price}, quantity={self.quantity})"
+        return (
+            f"Product("
+            f"name={self.name!r}, "
+            f"price={self.price}, "
+            f"quantity={self.quantity})"
+        )
