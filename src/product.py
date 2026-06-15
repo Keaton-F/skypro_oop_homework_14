@@ -8,13 +8,7 @@ class Product:
         quantity (int): Количество товара в наличии
     """
 
-    def __init__(
-        self,
-        name: str,
-        description: str,
-        price: float,
-        quantity: int
-    ) -> None:
+    def __init__(self, name: str, description: str, price: float, quantity: int) -> None:
         self.name = name
         self.description = description
         self.__price = price
@@ -38,7 +32,7 @@ class Product:
             print("Цена не должна быть нулевая или отрицательная")
 
     @classmethod
-    def new_product(cls, product_data: dict):
+    def new_product(cls, product_data: dict) -> "Product":
         """
         Создает объект Product из словаря.
         """
@@ -50,9 +44,4 @@ class Product:
         )
 
     def __repr__(self) -> str:
-        return (
-            f"Product("
-            f"name={self.name!r}, "
-            f"price={self.price}, "
-            f"quantity={self.quantity})"
-        )
+        return f"Product(" f"name={self.name!r}, " f"price={self.price}, " f"quantity={self.quantity})"

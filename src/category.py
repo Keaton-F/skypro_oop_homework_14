@@ -9,12 +9,7 @@ class Category:
     category_count: int = 0
     product_count: int = 0
 
-    def __init__(
-        self,
-        name: str,
-        description: str,
-        products: list[Product]
-    ) -> None:
+    def __init__(self, name: str, description: str, products: list[Product]) -> None:
         self.name = name
         self.description = description
         self.__products = products
@@ -37,17 +32,9 @@ class Category:
         products_str = ""
 
         for product in self.__products:
-            products_str += (
-                f"{product.name}, "
-                f"{product.price} руб. "
-                f"Остаток: {product.quantity} шт.\n"
-            )
+            products_str += f"{product.name}, " f"{product.price} руб. " f"Остаток: {product.quantity} шт.\n"
 
         return products_str
 
     def __repr__(self) -> str:
-        return (
-            f"Category("
-            f"name={self.name!r}, "
-            f"products={len(self.__products)})"
-        )
+        return f"Category(" f"name={self.name!r}, " f"products={len(self.__products)})"
