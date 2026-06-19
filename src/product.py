@@ -43,5 +43,16 @@ class Product:
             product_data["quantity"],
         )
 
+    def __str__(self) -> str:
+        """
+        Строковое представление товара.
+        """
+        return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
+
     def __repr__(self) -> str:
-        return f"Product(" f"name={self.name!r}, " f"price={self.price}, " f"quantity={self.quantity})"
+        return (
+            f"Product("
+            f"name={self.name!r}, "
+            f"price={self.price}, "
+            f"quantity={self.quantity})"
+        )

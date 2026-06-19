@@ -32,9 +32,24 @@ class Category:
         products_str = ""
 
         for product in self.__products:
-            products_str += f"{product.name}, " f"{product.price} руб. " f"Остаток: {product.quantity} шт.\n"
+            products_str += f"{str(product)}\n"
 
         return products_str
 
+    def __str__(self) -> str:
+        """
+        Строковое представление категории.
+        """
+        total_quantity = 0
+
+        for product in self.__products:
+            total_quantity += product.quantity
+
+        return f"{self.name}, количество продуктов: {total_quantity} шт."
+
     def __repr__(self) -> str:
-        return f"Category(" f"name={self.name!r}, " f"products={len(self.__products)})"
+        return (
+            f"Category("
+            f"name={self.name!r}, "
+            f"products={len(self.__products)})"
+        )
