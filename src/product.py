@@ -49,6 +49,15 @@ class Product:
         """
         return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
 
+    def __add__(self, other: "Product") -> float:
+        """
+        Возвращает общую стоимость товаров на складе.
+        """
+        if not isinstance(other, Product):
+            return NotImplemented
+
+        return (self.price * self.quantity) + (other.price * other.quantity)
+
     def __repr__(self) -> str:
         return (
             f"Product("
