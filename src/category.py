@@ -21,6 +21,8 @@ class Category:
         """
         Добавляет товар в категорию.
         """
+        if not isinstance(product, Product):
+            raise TypeError("Можно добавлять только объекты Product и его наследников")
         self.__products.append(product)
         Category.product_count += 1
 
