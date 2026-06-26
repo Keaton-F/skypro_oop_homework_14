@@ -56,6 +56,9 @@ class Product:
         if not isinstance(other, Product):
             return NotImplemented
 
+        if type(self) is not type(other):
+            raise TypeError("Нельзя складывать продукты разных типов")
+
         return (self.price * self.quantity) + (other.price * other.quantity)
 
     def __repr__(self) -> str:
