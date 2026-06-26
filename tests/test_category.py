@@ -1,7 +1,7 @@
 import pytest
 
 from src.category import Category
-from src.product import Product
+from src.product import LawnGrass, Product, Smartphone
 
 
 @pytest.fixture(autouse=True)
@@ -42,12 +42,7 @@ def test_multiple_categories_and_products():
 def test_add_product():
     category = Category("Phones", "Phones", [])
 
-    product = Product(
-        "iPhone",
-        "128GB",
-        100000,
-        10
-    )
+    product = Product("iPhone", "128GB", 100000, 10)
 
     category.add_product(product)
 
@@ -56,46 +51,64 @@ def test_add_product():
 
 
 def test_products_property():
-    product = Product(
-        "Samsung",
-        "Desc",
-        100000,
-        5
-    )
+    product = Product("Samsung", "Desc", 100000, 5)
 
-    category = Category(
-        "Phones",
-        "Desc",
-        [product]
-    )
+    category = Category("Phones", "Desc", [product])
 
-    expected = (
-        "Samsung, 100000 руб. Остаток: 5 шт.\n"
-    )
+    expected = "Samsung, 100000 руб. Остаток: 5 шт.\n"
 
     assert category.products == expected
 
+
 def test_category_str():
-    p1 = Product(
+    p1 = Product("Samsung", "Desc", 100000, 5)
+
+    p2 = Product("iPhone", "Desc", 200000, 2)
+
+    category = Category("Смартфоны", "Телефоны", [p1, p2])
+
+    assert str(category) == ("Смартфоны, количество продуктов: 7 шт.")
+
+
+def test_add_smartphone():
+    category = Category("Телефоны", "Desc", [])
+
+    smartphone = Smartphone(
         "Samsung",
         "Desc",
         100000,
-        5
+        5,
+        95.5,
+        "S23",
+        256,
+        "Black",
     )
 
-    p2 = Product(
-        "iPhone",
+    category.add_product(smartphone)
+
+    assert "Samsung" in category.products
+
+
+def test_add_lawngrass():
+    category = Category("Газон", "Desc", [])
+
+    grass = LawnGrass(
+        "Газон",
         "Desc",
-        200000,
-        2
+        500,
+        20,
+        "Россия",
+        "7 дней",
+        "Зеленый",
     )
 
-    category = Category(
-        "Смартфоны",
-        "Телефоны",
-        [p1, p2]
-    )
+    category.add_product(grass)
 
-    assert str(category) == (
-        "Смартфоны, количество продуктов: 7 шт."
-    )
+    assert "Газон" in category.products
+
+
+def test_add_invalid_product():
+    category = Category("Phones", "Desc", [])
+
+    with pytest.raises(TypeError):
+        category.add_product("Not a product")

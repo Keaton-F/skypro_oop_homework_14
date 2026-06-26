@@ -1,4 +1,6 @@
-from src.product import Product
+import pytest
+
+from src.product import LawnGrass, Product, Smartphone
 
 
 def test_product_initialization():
@@ -42,9 +44,7 @@ def test_price_setter_negative(capsys):
 
     captured = capsys.readouterr()
 
-    assert captured.out.strip() == (
-        "Цена не должна быть нулевая или отрицательная"
-    )
+    assert captured.out.strip() == ("Цена не должна быть нулевая или отрицательная")
 
     assert product.price == 100000
 
@@ -56,37 +56,86 @@ def test_price_setter_zero(capsys):
 
     captured = capsys.readouterr()
 
-    assert captured.out.strip() == (
-        "Цена не должна быть нулевая или отрицательная"
-    )
+    assert captured.out.strip() == ("Цена не должна быть нулевая или отрицательная")
 
     assert product.price == 100000
 
-def test_product_str():
-    product = Product(
-        "Samsung",
-        "Desc",
-        100000,
-        5
-    )
 
-    assert str(product) == (
-        "Samsung, 100000 руб. Остаток: 5 шт."
-    )
+def test_product_str():
+    product = Product("Samsung", "Desc", 100000, 5)
+
+    assert str(product) == ("Samsung, 100000 руб. Остаток: 5 шт.")
+
 
 def test_product_add():
-    product1 = Product(
+    product1 = Product("Samsung", "Desc", 100000, 5)
+
+    product2 = Product("iPhone", "Desc", 200000, 2)
+
+    assert product1 + product2 == 900000
+
+
+def test_smartphone_initialization():
+    smartphone = Smartphone(
         "Samsung",
         "Desc",
         100000,
-        5
+        5,
+        95.5,
+        "S23",
+        256,
+        "Black",
     )
 
-    product2 = Product(
-        "iPhone",
+    assert smartphone.name == "Samsung"
+    assert smartphone.price == 100000
+    assert smartphone.quantity == 5
+    assert smartphone.efficiency == 95.5
+    assert smartphone.model == "S23"
+    assert smartphone.memory == 256
+    assert smartphone.color == "Black"
+
+
+def test_lawngrass_initialization():
+    grass = LawnGrass(
+        "Газон",
         "Desc",
-        200000,
-        2
+        500,
+        20,
+        "Россия",
+        "7 дней",
+        "Зеленый",
     )
 
-    assert product1 + product2 == 900000
+    assert grass.name == "Газон"
+    assert grass.price == 500
+    assert grass.quantity == 20
+    assert grass.country == "Россия"
+    assert grass.germination_period == "7 дней"
+    assert grass.color == "Зеленый"
+
+
+def test_add_different_product_types():
+    smartphone = Smartphone(
+        "Samsung",
+        "Desc",
+        100000,
+        5,
+        95.5,
+        "S23",
+        256,
+        "Black",
+    )
+
+    grass = LawnGrass(
+        "Газон",
+        "Desc",
+        500,
+        20,
+        "Россия",
+        "7 дней",
+        "Зеленый",
+    )
+
+    with pytest.raises(TypeError):
+        smartphone + grass
