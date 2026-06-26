@@ -48,8 +48,4 @@ class Category:
         return f"{self.name}, количество продуктов: {total_quantity} шт."
 
     def __repr__(self) -> str:
-        return (
-            f"Category("
-            f"name={self.name!r}, "
-            f"products={len(self.__products)})"
-        )
+        return f"Category(" f"name={self.name!r}, " f"products={len(self.__products)})"

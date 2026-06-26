@@ -59,9 +59,67 @@ class Product:
         return (self.price * self.quantity) + (other.price * other.quantity)
 
     def __repr__(self) -> str:
-        return (
-            f"Product("
-            f"name={self.name!r}, "
-            f"price={self.price}, "
-            f"quantity={self.quantity})"
-        )
+        return f"Product(" f"name={self.name!r}, " f"price={self.price}, " f"quantity={self.quantity})"
+
+
+class Smartphone(Product):
+    """
+    Представляет смартфон.
+
+    Attributes:
+        efficiency (float): Производительность
+        model (str): Модель
+        memory (int): Объем встроенной памяти
+        color (str): Цвет
+    """
+
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        efficiency: float,
+        model: str,
+        memory: int,
+        color: str,
+    ) -> None:
+        """
+        Инициализирует экземпляр смартфона.
+        """
+        super().__init__(name, description, price, quantity)
+
+        self.efficiency = efficiency
+        self.model = model
+        self.memory = memory
+        self.color = color
+
+
+class LawnGrass(Product):
+    """
+    Представляет газонную траву.
+
+    Attributes:
+        country (str): Страна-производитель
+        germination_period (str): Срок прорастания
+        color (str): Цвет
+    """
+
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        country: str,
+        germination_period: str,
+        color: str,
+    ) -> None:
+        """
+        Инициализирует экземпляр газонной травы.
+        """
+        super().__init__(name, description, price, quantity)
+
+        self.country = country
+        self.germination_period = germination_period
+        self.color = color
