@@ -1,4 +1,22 @@
-class Product:
+from abc import ABC, abstractmethod
+from typing import Self
+
+
+class BaseProduct(ABC):
+    """
+    Абстрактный базовый класс для всех продуктов.
+    """
+
+    @classmethod
+    @abstractmethod
+    def new_product(cls, product_data: dict) -> Self:
+        """
+        Создает объект продукта из словаря.
+        """
+        raise NotImplementedError
+
+
+class Product(BaseProduct):
     """
     Представляет товар в каталоге.
 
