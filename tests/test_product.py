@@ -1,6 +1,21 @@
 import pytest
 
-from src.product import LawnGrass, Product, Smartphone
+from src.product import BaseProduct, LawnGrass, Product, Smartphone
+
+
+def test_base_product_is_abstract():
+    with pytest.raises(TypeError):
+        BaseProduct()
+
+
+def test_creation_logger_mixin(capsys):
+    Product("Samsung", "Desc", 100000, 5)
+
+    captured = capsys.readouterr()
+
+    assert "Product(" in captured.out
+    assert "Samsung" in captured.out
+    assert "100000" in captured.out
 
 
 def test_product_initialization():
@@ -44,7 +59,7 @@ def test_price_setter_negative(capsys):
 
     captured = capsys.readouterr()
 
-    assert captured.out.strip() == ("Цена не должна быть нулевая или отрицательная")
+    assert captured.out.strip().splitlines()[-1] == "Цена не должна быть нулевая или отрицательная"
 
     assert product.price == 100000
 
@@ -56,7 +71,7 @@ def test_price_setter_zero(capsys):
 
     captured = capsys.readouterr()
 
-    assert captured.out.strip() == ("Цена не должна быть нулевая или отрицательная")
+    assert captured.out.strip().splitlines()[-1] == "Цена не должна быть нулевая или отрицательная"
 
     assert product.price == 100000
 
@@ -64,7 +79,7 @@ def test_price_setter_zero(capsys):
 def test_product_str():
     product = Product("Samsung", "Desc", 100000, 5)
 
-    assert str(product) == ("Samsung, 100000 руб. Остаток: 5 шт.")
+    assert str(product) == "Samsung, 100000 руб. Остаток: 5 шт."
 
 
 def test_product_add():
