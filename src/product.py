@@ -16,7 +16,20 @@ class BaseProduct(ABC):
         raise NotImplementedError
 
 
-class Product(BaseProduct):
+class CreationLoggerMixin:
+    """
+    Миксин для вывода информации о созданном объекте.
+    """
+
+    def __init__(self, *args: object, **kwargs: object) -> None:
+        """
+        Выводит информацию о созданном объекте.
+        """
+        super().__init__(*args, **kwargs)
+        print(repr(self))
+
+
+class Product(CreationLoggerMixin, BaseProduct):
     """
     Представляет товар в каталоге.
 
@@ -31,6 +44,8 @@ class Product(BaseProduct):
         self.description = description
         self.__price = price
         self.quantity = quantity
+
+        super().__init__()
 
     @property
     def price(self) -> float:
@@ -50,7 +65,7 @@ class Product(BaseProduct):
             print("Цена не должна быть нулевая или отрицательная")
 
     @classmethod
-    def new_product(cls, product_data: dict) -> "Product":
+    def new_product(cls, product_data: dict) -> Self:
         """
         Создает объект Product из словаря.
         """
@@ -80,7 +95,13 @@ class Product(BaseProduct):
         return (self.price * self.quantity) + (other.price * other.quantity)
 
     def __repr__(self) -> str:
-        return f"Product(" f"name={self.name!r}, " f"price={self.price}, " f"quantity={self.quantity})"
+        return (
+            f"{self.__class__.__name__}("
+            f"{self.name!r}, "
+            f"{self.description!r}, "
+            f"{self.price!r}, "
+            f"{self.quantity!r})"
+        )
 
 
 class Smartphone(Product):
