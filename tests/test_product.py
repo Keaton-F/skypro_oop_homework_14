@@ -8,6 +8,14 @@ def test_base_product_is_abstract():
         BaseProduct()
 
 
+def test_product_zero_quantity():
+    with pytest.raises(
+        ValueError,
+        match="Товар с нулевым или отрицательным количеством не может быть добавлен",
+    ):
+        Product("Test", "Desc", 100, 0)
+
+
 def test_creation_logger_mixin(capsys):
     Product("Samsung", "Desc", 100000, 5)
 

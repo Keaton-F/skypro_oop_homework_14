@@ -11,6 +11,21 @@ def reset_counters():
     Category.product_count = 0
 
 
+def test_middle_price():
+    p1 = Product("A", "Desc", 100, 2)
+    p2 = Product("B", "Desc", 200, 3)
+
+    category = Category("Phones", "Desc", [p1, p2])
+
+    assert category.middle_price() == 150
+
+
+def test_middle_price_empty_category():
+    category = Category("Empty", "Desc", [])
+
+    assert category.middle_price() == 0
+
+
 def test_category_initialization():
     p1 = Product("A", "D", 10, 1)
     p2 = Product("B", "D2", 20, 2)
