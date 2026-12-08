@@ -74,3 +74,28 @@ def test_products_property():
     )
 
     assert category.products == expected
+
+def test_category_str():
+    p1 = Product(
+        "Samsung",
+        "Desc",
+        100000,
+        5
+    )
+
+    p2 = Product(
+        "iPhone",
+        "Desc",
+        200000,
+        2
+    )
+
+    category = Category(
+        "Смартфоны",
+        "Телефоны",
+        [p1, p2]
+    )
+
+    assert str(category) == (
+        "Смартфоны, количество продуктов: 7 шт."
+    )

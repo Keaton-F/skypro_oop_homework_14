@@ -61,3 +61,32 @@ def test_price_setter_zero(capsys):
     )
 
     assert product.price == 100000
+
+def test_product_str():
+    product = Product(
+        "Samsung",
+        "Desc",
+        100000,
+        5
+    )
+
+    assert str(product) == (
+        "Samsung, 100000 руб. Остаток: 5 шт."
+    )
+
+def test_product_add():
+    product1 = Product(
+        "Samsung",
+        "Desc",
+        100000,
+        5
+    )
+
+    product2 = Product(
+        "iPhone",
+        "Desc",
+        200000,
+        2
+    )
+
+    assert product1 + product2 == 900000
