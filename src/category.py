@@ -17,6 +17,18 @@ class Category:
         Category.category_count += 1
         Category.product_count += len(products)
 
+    def middle_price(self) -> float:
+        """
+        Возвращает среднюю цену товаров в категории.
+        """
+
+        total_price = sum(product.price for product in self.__products)
+
+        try:
+            return total_price / len(self.__products)
+        except ZeroDivisionError:
+            return 0
+
     def add_product(self, product: Product) -> None:
         """
         Добавляет товар в категорию.
