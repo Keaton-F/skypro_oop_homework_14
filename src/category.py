@@ -3,40 +3,38 @@ from src.product import Product
 
 class Category:
     """
-    Класс для группировки товаров
-
-    Attributes:
-        category_count (int): Общее количество созданных категорий
-        product_count (int): Общее количество уникальных товаров во всех категориях
-        name (str): Название категории
-        description (str): Описание категории
-        products (list[Product]): Список объектов товаров, входящих в категорию
+    Класс для группировки товаров.
     """
 
     category_count: int = 0
     product_count: int = 0
 
     def __init__(self, name: str, description: str, products: list[Product]) -> None:
-        """
-        Инициализирует экземпляр категории и обновляет счетчики
-
-        Args:
-            name: Название
-            description: Описание
-            products: Список экземпляров класса Product
-        """
-        self.name: str = name
-        self.description: str = description
-        self.products: list[Product] = products
+        self.name = name
+        self.description = description
+        self.__products = products
 
         Category.category_count += 1
         Category.product_count += len(products)
 
-    def __repr__(self) -> str:
+    def add_product(self, product: Product) -> None:
         """
-        Возвращает строковое представление категории
+        Добавляет товар в категорию.
+        """
+        self.__products.append(product)
+        Category.product_count += 1
 
-        Returns:
-            str: Информация о названии и количестве товаров в данной категории
+    @property
+    def products(self) -> str:
         """
-        return f"Category(name={self.name!r}, products={len(self.products)})"
+        Возвращает список товаров строкой.
+        """
+        products_str = ""
+
+        for product in self.__products:
+            products_str += f"{product.name}, " f"{product.price} руб. " f"Остаток: {product.quantity} шт.\n"
+
+        return products_str
+
+    def __repr__(self) -> str:
+        return f"Category(" f"name={self.name!r}, " f"products={len(self.__products)})"
